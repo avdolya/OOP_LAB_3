@@ -10,8 +10,9 @@ class Rhomb : public Figure {
         std::pair<double, double> points[4]; 
 
     public:
-        Rhomb();
+        Rhomb()=default;
         Rhomb(std::pair<double, double> p0, std::pair<double, double> p1, std::pair<double, double> p2, std::pair<double, double> p3);
+        Rhomb(const Rhomb& other);
         Rhomb& operator=(const Rhomb& other);
         Rhomb& operator=(Rhomb&& other) noexcept;
 
@@ -19,7 +20,10 @@ class Rhomb : public Figure {
         operator double() const;
 
         bool operator==(const Rhomb& other) const;
-        bool operator==(const Figure& other) const;        
+        bool operator==(const Figure& other) const;   
+
+        void print(std::ostream& os) const;
+        void read(std::istream& is);    
 };
 
 #endif
