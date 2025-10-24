@@ -9,6 +9,12 @@ Pentagon::Pentagon(std::pair<double, double> p0, std::pair<double, double> p1, s
     points[4] = p4;
 }
 
+Pentagon::Pentagon(const Pentagon& other) {
+    for (int i = 0; i < 5; i++) {
+        points[i] = other.points[i];
+    }
+}
+
 std::pair<double, double> Pentagon::geo_center() const {
     double cnt_x = 0;
     double cnt_y = 0;
@@ -79,4 +85,16 @@ bool Pentagon::operator==(const Figure& other) const {
         return false;
     }
     return *this == *other_pentagon; // разименовываем указатели и сравниваем
+}
+
+
+void Pentagon::print(std::ostream& os) const {
+    for (int i = 0; i < 5; i++) {
+        os << points[i].first << " " << points[i].second << " ";
+    }
+}
+void Pentagon::read(std::istream& is) {
+    for (int i = 0; i < 5; i++) {
+        is >> points[i].first >> points[i].second;
+    }
 }

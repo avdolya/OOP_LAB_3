@@ -8,6 +8,12 @@ Trapezoid::Trapezoid(std::pair<double, double> p0, std::pair<double, double> p1,
     points[3] = p3;
 }
 
+Trapezoid::Trapezoid(const Trapezoid& other) {
+    for (int i = 0; i < 4; i++) {
+        points[i] = other.points[i];
+    }
+}
+
 
 std::pair<double, double> Trapezoid::geo_center() const {
     double cnt_x = 0;
@@ -81,3 +87,14 @@ bool Trapezoid::operator==(const Figure& other) const {
     }
     return *this == *other_trapezoid; // разименовываем указатели и сравниваем
     }
+
+void Trapezoid::print(std::ostream& os) const {
+    for (int i = 0; i < 4; i++) {
+        os << points[i].first << " " << points[i].second << " ";
+    }
+}
+void Trapezoid::read(std::istream& is) {
+    for (int i = 0; i < 4; i++) {
+        is >> points[i].first >> points[i].second;
+    }
+}

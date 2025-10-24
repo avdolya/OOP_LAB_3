@@ -9,6 +9,13 @@ Rhomb::Rhomb(std::pair<double, double> p0, std::pair<double, double> p1, std::pa
 }
 
 
+Rhomb::Rhomb(const Rhomb& other) {
+    for (int i = 0; i < 4; i++) {
+        points[i] = other.points[i];
+    }
+}
+
+
 std::pair<double, double> Rhomb::geo_center() const {
     double cnt_x = 0;
     double cnt_y = 0;
@@ -81,3 +88,16 @@ bool Rhomb::operator==(const Figure& other) const {
     }
     return *this == *other_rhomb; // разименовываем указатели и сравниваем
     }
+
+void Rhomb::print(std::ostream& os) const {
+    for (int i = 0; i < 4; i++) {
+        os << points[i].first << " " << points[i].second << " ";
+    }
+}
+void Rhomb::read(std::istream& is) {
+    for (int i = 0; i < 4; i++) {
+        is >> points[i].first >> points[i].second;
+    }
+}
+
+
